@@ -1,0 +1,2 @@
+# Experimental Swift SDK foundation
+Swift Package for macOS 13+ and iOS 16+. The typed ancestry API operates on **already verified event IDs**. It performs structural and ancestry comparisons only, and cannot verify signatures or prove that the caller supplied trustworthy IDs. Next: canonical wire decoder and reviewed CryptoKit integration, with shared conformance vectors. Build with `swift test --package-path swift`.

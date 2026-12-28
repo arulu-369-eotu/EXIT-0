@@ -1,0 +1,2 @@
+# Experimental Rust kernel foundation
+A dependency-free typed ancestry and pinned-anchor module. It accepts already validated event IDs. It does **not** validate event bytes, signatures, authorization or object semantics; do not use it as an independent trust decision. Next: a separately reviewed canonical decoder and full cryptographic state machine. Build with `cargo test --manifest-path rust/Cargo.toml --offline`.

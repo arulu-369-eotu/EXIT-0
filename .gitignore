@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+*.seed
+*.key
+demo-output/
+rust/target/
+swift/.build/
+.DS_Store

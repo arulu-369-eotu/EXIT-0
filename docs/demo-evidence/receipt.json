@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "claim": "valid pinned-head continuation in a separate implementation",
+  "original_runtime": "Python",
+  "successor_runtime": "Node.js",
+  "external_network_required": false,
+  "scope": "local process demonstration; not third-party audit or proof of host destruction",
+  "receipt": {
+    "object_id": "6fc230fdff2ea271afee294862804902c2c588fd2ee89681774e3927a6c687d7",
+    "before_head": "1bfe82459da01f863631c262fade2fe23772f8c11a8c3beaefe40123f20ceb5e",
+    "after_head": "d7e431114e19ca4b0d33652e40504cfae49c5a11ecdd77a9ef3330321414de6d",
+    "challenge": "50658e0e9e920a1faba86e54cb464974709bdee9c3f0cf7c740e56aeae3ec10e",
+    "actor": "737d14e992d10256d4302d17dd74f8ace509c7ef14221ff36923d2dd6d25eb14"
+  }
+}

@@ -1,0 +1,10 @@
+[package]
+name = "exit0-ancestry"
+version = "0.1.0"
+edition = "2021"
+description = "Experimental EXIT/0 typed ancestry and anchor comparison"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+path = "src/lib.rs"

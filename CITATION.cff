@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If using this research artifact, cite the release and exact commit."
+title: "EXIT/0: The Exit-Complete Internet"
+type: software
+authors:
+  - name: "EXIT/0 contributors"
+version: "0.1.0"
+date-released: 2026-12-28
+license: Apache-2.0
+repository-code: "https://github.com/arulu-369-eotu/EXIT-0"

@@ -1,0 +1,7 @@
+[project]
+name = "exit0-research"
+version = "0.1.0a1"
+description = "Exit-complete digital objects, research reference implementation"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["cryptography==50.0.0"]
