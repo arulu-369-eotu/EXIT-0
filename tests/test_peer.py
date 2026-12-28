@@ -1,5 +1,6 @@
 import socket, struct, unittest
 from contextlib import contextmanager
+from unittest.mock import patch, Mock
 from concurrent.futures import ThreadPoolExecutor
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from exit0 import genesis, append, canonical, verify, Invalid
@@ -67,5 +68,30 @@ class TestPeer(unittest.TestCase):
         with pair() as (a,b):
             with self.assertRaises(Invalid):
                 exchange_once(a,self.a,self.id,initiator=True,timeout=0.05)
+
+    def test_absolute_frame_deadline(self):
+        # A peer can make incremental progress without receiving a fresh time budget.
+        fake=Mock()
+        fake.recv.side_effect=[struct.pack("!I",3),b"a",b"b"]
+        with patch("exit0.peer.monotonic",side_effect=[1.0,1.3,1.6,2.1]):
+            with self.assertRaisesRegex(Invalid,"deadline"):
+                receive_frame(fake,deadline=2.0)
+        self.assertEqual(fake.recv.call_count,3)
+        self.assertAlmostEqual(fake.settimeout.call_args_list[0].args[0],1.0)
+        self.assertAlmostEqual(fake.settimeout.call_args_list[2].args[0],0.4)
+
+    def test_expired_send_budget(self):
+        fake=Mock()
+        with patch("exit0.peer.monotonic",return_value=4.0):
+            with self.assertRaisesRegex(Invalid,"deadline"):
+                send_frame(fake,self.a,deadline=4.0)
+        fake.sendall.assert_not_called()
+
+    def test_restores_socket_timeout(self):
+        with pair() as (a,b):
+            a.settimeout(7.0)
+            with self.assertRaises(Invalid):
+                exchange_once(a,self.a,self.id,initiator=True,timeout=0.05)
+            self.assertEqual(a.gettimeout(),7.0)
 
 if __name__=="__main__": unittest.main()

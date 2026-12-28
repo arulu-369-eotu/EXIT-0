@@ -1,0 +1,11 @@
+{
+  "campaign": "EXIT0-v1-synthetic-differential",
+  "cases": 256,
+  "expected_valid": 80,
+  "expected_invalid": 176,
+  "complete_view_comparison_for_accepted_cases": true,
+  "corpus_sha256": "82b9227ccd91a2cafb32beaee2ca1afb7b25184161330c5c075925b0266a59fc",
+  "mismatches": [],
+  "result": "PASS",
+  "scope": "Same-team distinct implementations; deterministic synthetic corpus, not fuzz completeness or independent scientific validation."
+}

@@ -54,3 +54,9 @@ Start with [the manifesto](MANIFESTO.md), [RFC-0001](docs/RFC-0001.md), [the val
 
 - [Experimental peer transport](docs/PEER-EXCHANGE.md) is limited to a single bounded connected-socket exchange.
 - Rust and Swift modules provide typed ancestry utilities, not independent signature verification.
+
+## Engineering evidence
+- [Public engineering ledger](docs/ENGINEERING-LEDGER.md)
+- [Assurance matrix](docs/ASSURANCE-MATRIX.md)
+- [Public roadmap](docs/ROADMAP.md)
+- Run the 256-case synthetic differential campaign: `python scripts/conformance_campaign.py`.

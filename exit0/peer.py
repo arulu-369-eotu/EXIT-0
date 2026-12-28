@@ -5,6 +5,7 @@ The caller supplies an already trusted object ID and authenticated transport if 
 """
 import socket
 import struct
+from time import monotonic
 from dataclasses import dataclass
 from .core import MAX_BYTES, Invalid, decode, verify, compare, require, matches, HEX64
 
@@ -33,22 +34,30 @@ def reconcile(local: bytes, received: bytes, expected_object: str) -> PeerDecisi
     else: raise Invalid("unrelated histories")
     return PeerDecision(status,retained,av.head,bv.head)
 
-def _read_exact(sock: socket.socket, n: int) -> bytes:
+def _remaining(sock: socket.socket, deadline: float | None) -> None:
+    if deadline is not None:
+        remaining=deadline-monotonic()
+        require(remaining>0, "exchange deadline exceeded")
+        sock.settimeout(remaining)
+
+def _read_exact(sock: socket.socket, n: int, deadline: float | None=None) -> bytes:
     out=bytearray()
     while len(out)<n:
+        _remaining(sock,deadline)
         chunk=sock.recv(min(65536,n-len(out)))
         require(bool(chunk), "truncated frame")
         out.extend(chunk)
     return bytes(out)
 
-def send_frame(sock: socket.socket, data: bytes) -> None:
+def send_frame(sock: socket.socket, data: bytes, *, deadline: float | None=None) -> None:
     require(isinstance(data,bytes) and 0<len(data)<=MAX_BYTES, "invalid frame length")
+    _remaining(sock,deadline)
     sock.sendall(struct.pack("!I",len(data))+data)
 
-def receive_frame(sock: socket.socket) -> bytes:
-    n=struct.unpack("!I",_read_exact(sock,4))[0]
+def receive_frame(sock: socket.socket, *, deadline: float | None=None) -> bytes:
+    n=struct.unpack("!I",_read_exact(sock,4,deadline))[0]
     require(0<n<=MAX_BYTES,"invalid frame length")
-    return _read_exact(sock,n)
+    return _read_exact(sock,n,deadline)
 
 def exchange_once(sock: socket.socket, local: bytes, expected_object: str,
                   *, initiator: bool, timeout: float=3.0) -> PeerDecision:
@@ -56,14 +65,15 @@ def exchange_once(sock: socket.socket, local: bytes, expected_object: str,
     _view(local,expected_object)
     require(type(initiator) is bool and 0<timeout<=30,"invalid exchange parameters")
     previous=sock.gettimeout()
-    sock.settimeout(timeout)
+    # One monotonic budget covers the complete transport exchange, not each read.
+    deadline=monotonic()+timeout
     try:
         if initiator:
-            send_frame(sock,local)
-            return reconcile(local, receive_frame(sock),expected_object)
-        received=receive_frame(sock)
+            send_frame(sock,local,deadline=deadline)
+            return reconcile(local, receive_frame(sock,deadline=deadline),expected_object)
+        received=receive_frame(sock,deadline=deadline)
         decision=reconcile(local,received,expected_object)
-        send_frame(sock,local)
+        send_frame(sock,local,deadline=deadline)
         return decision
     except (TimeoutError, OSError) as e:
         raise Invalid("peer transport failed") from e

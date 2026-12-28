@@ -24,6 +24,7 @@ jobs:
           python --version
           node --version
           python -m unittest discover -s tests -v
+          python scripts/conformance_campaign.py
           python demo.py
           python scripts/verify_release.py
   rust:

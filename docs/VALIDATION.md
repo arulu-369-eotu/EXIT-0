@@ -19,3 +19,6 @@ For the restricted public-data profile, an independently implemented verifier ca
 - False acceptance of rollback, wrong authority or unrelated object; conflict treatment and unresolved guarantees.
 
 To contribute an independent implementation or replication, use the public issue tracker. The repository's own two language implementations and local demo are not independent third-party validation. No worldwide priority or superiority claim is made.
+
+## Same-team differential campaign
+The repository includes `python scripts/conformance_campaign.py`, a deterministic synthetic comparison of Python and Node acceptance decisions and complete accepted state views. Passing this campaign supports internal conformance only; it is not independent-team or scientific validation.
